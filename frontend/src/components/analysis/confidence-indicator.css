@@ -1,0 +1,14 @@
+.confidence-indicator { position: relative; display: grid; place-items: center; width: clamp(58px, 6vw, 86px); aspect-ratio: 1; flex: 0 0 auto; color: #e3fbff; font-weight: 750; font-size: clamp(15px, 1.6vw, 21px); font-variant-numeric: tabular-nums; filter: drop-shadow(0 0 9px #00cfff30); }
+.confidence-indicator-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.confidence-indicator-track, .confidence-indicator-value { fill: none; stroke-width: 6; }
+.confidence-indicator-track { stroke: #113a53; }
+.confidence-indicator-value { stroke: #19d5ef; stroke-linecap: round; transition: stroke-dashoffset 900ms ease, stroke 300ms ease; animation: confidence-value-enter 900ms ease both; }
+.confidence-indicator--compact { width: 54px; font-size: 14px; }
+.confidence-indicator-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.confidence-indicator-copy small { color: #a0bfd3; font-size: 11px; }
+.confidence-evidence-quality { display: flex; flex-wrap: wrap; gap: 5px 14px; color: #a8c8d9; font-size: 11px; line-height: 1.5; }
+.confidence-provisional { color: #a1bdd1; font-size: 11px; line-height: 1.55; }
+.confidence-summary-heading { display: flex; align-items: center; gap: 14px; }
+@keyframes confidence-value-enter { from { stroke-dashoffset: 100; } }
+@media (max-width: 480px) { .confidence-indicator { width: 60px; font-size: 16px; } .confidence-indicator--compact { width: 48px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .confidence-indicator-value { animation: none; transition: none; } }

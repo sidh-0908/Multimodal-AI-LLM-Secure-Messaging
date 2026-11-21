@@ -1,6 +1,47 @@
 backend/venv/
+/backend/.secrets/
 __pycache__/
 *.pyc
 .env
 uploads/*
 reports/*
+/.validation-security-center/
+/.validation-complete-e2e/
+/.validation-performance/
+/.validation-confidence/
+
+# Local application database
+/database/*.db
+/database/*.sqlite
+/database/*.sqlite3
+
+# Local validation and generated test artifacts
+/.validation-*/
+
+# Local development tools and prompts
+/frontend/.bolt/
+
+# Local Ollama runtime notes
+/ollama serve.txt
+
+# Local editor configuration
+/frontend/.bolt/
+
+# Installer packages - do not upload
+
+# Local forensic database exports
+/docs/database-forensic-report-history-2026-11-14.csv
+
+/Different  -Extensions. AI-LLM/Executables and binary formats/executable/7z2501-x64.exe
+/Different  -Extensions. AI-LLM/Executables and binary formats/executable/Claude Setup (1).exe
+/Different  -Extensions. AI-LLM/Executables and binary formats/executable/python-3.11.9-amd64.exe
+
+# Raw historical email dataset - excluded for privacy review
+/Different  -Extensions. AI-LLM/text/SpamAssasin.txt
+
+# Excluded URL datasets - provenance and redistribution licence unverified
+/Different  -Extensions. AI-LLM/text/balanced_urls.csv
+/Different  -Extensions. AI-LLM/text/phishing_urls .csv
+
+# Local manual retention test
+/retention_test.py

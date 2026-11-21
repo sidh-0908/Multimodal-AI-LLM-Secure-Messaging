@@ -1,0 +1,59 @@
+.contacts-page{max-width:1180px;margin:0 auto;min-height:100%;padding-bottom:30px}
+.contacts-add-panel{position:relative;margin:18px 0 20px;padding:17px 19px 13px}
+.contacts-add-panel>label{display:block;margin-bottom:8px;font-size:12px;font-weight:700;color:#eef5ff}
+.contacts-add-fields{display:flex;align-items:stretch;gap:12px;min-width:0}
+.contacts-add-fields>input{flex:1;min-width:0}
+.contacts-add-fields>.messaging-neon-button{flex-shrink:0;padding:0 20px;min-height:42px}
+.contacts-add-fields>.messaging-neon-button svg{width:18px;height:18px}
+.contacts-field-help{margin-top:8px;font-size:11px;color:#8caccb}
+.contacts-inline-error{margin-top:10px;font-size:12px;line-height:1.6;color:#ffabb8;overflow-wrap:anywhere}
+.contacts-toolbar{display:flex;align-items:stretch;gap:12px;min-width:0}
+.contacts-search{flex:1;min-width:0}
+.contacts-sort{position:relative;flex:0 0 176px;min-width:0}
+.contacts-sort select{width:100%;height:100%;min-height:42px;appearance:none;padding-right:32px;font-size:12px}
+.contacts-sort>svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:#a9c5ea;pointer-events:none}
+.contacts-list-status{min-height:30px;display:flex;align-items:center;padding:6px 1px;font-size:11px;color:#8eaccf}
+.contacts-list{display:grid;gap:9px}
+.contact-card{position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;height:90px;min-width:0;padding:13px 16px;border:1px solid #145472;border-radius:12px;background:linear-gradient(110deg,rgba(7,25,46,.95),rgba(2,15,31,.94));box-shadow:inset 0 0 18px rgba(0,154,235,.035);transition:border-color .2s,box-shadow .2s,transform .2s}
+.contact-card:hover,.contact-card:focus-within{border-color:#00d6eb;box-shadow:0 0 18px rgba(0,211,235,.12),inset 0 0 20px rgba(0,190,245,.055);transform:translateY(-1px)}
+.contact-card-wave{position:absolute;z-index:-1;inset:0 0 0 30%;width:70%;height:100%;opacity:.42;overflow:hidden;border-radius:inherit;pointer-events:none}
+.contact-avatar{position:relative;width:48px;height:48px;box-shadow:0 0 16px rgba(0,155,255,.16),inset 0 1px 8px rgba(255,255,255,.13);border:1px solid rgba(132,221,255,.15);font-size:17px}
+.contact-accent-0 .contact-avatar{background:linear-gradient(145deg,#007c86,#00b899)}
+.contact-accent-1 .contact-avatar{background:linear-gradient(145deg,#0055d8,#0579ff)}
+.contact-accent-2 .contact-avatar{background:linear-gradient(145deg,#6925df,#a442ff)}
+.contact-accent-3 .contact-avatar{background:linear-gradient(145deg,#008f82,#00b698)}
+.contact-accent-4 .contact-avatar{background:linear-gradient(145deg,#e27400,#ffac00)}
+.contact-card-copy{min-width:0;flex:1}
+.contact-card-copy h2{font-size:14px;font-weight:650;color:#f3f6ff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-card-identity{margin-top:3px;font-size:11px;color:#aac3e4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.contact-card-saved{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:10px;color:#7cafc7}
+.contact-card-saved svg{width:11px;height:11px;color:#1ed8cc}
+.contact-card-actions{position:relative;display:flex;align-items:center;gap:11px;flex-shrink:0}
+.contact-message-button{color:#00f2ed}
+.contact-card-actions .messaging-icon-button{height:36px;width:36px}
+.contacts-error{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;border:1px solid rgba(255,155,109,.35);border-radius:10px;background:rgba(63,24,28,.22);margin-bottom:12px}
+.contacts-error strong{font-size:13px;color:#ffe4d5}
+.contacts-error p{font-size:12px;line-height:1.6;color:#d9bfc1;overflow-wrap:anywhere;margin-top:4px}
+.contacts-error>.messaging-neon-button{flex-shrink:0}
+.contacts-empty{margin-top:4px}
+.contacts-skeleton{pointer-events:none;overflow:hidden}
+.contacts-skeleton::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(57,139,174,.075),transparent);animation:contactsShimmer 1.8s ease-in-out infinite}
+.contacts-skeleton>span{width:48px;height:48px;border-radius:50%;background:#10263e}
+.contacts-skeleton>div{display:grid;gap:9px;width:45%}
+.contacts-skeleton i{display:block;height:9px;border-radius:4px;background:#10263e}
+.contacts-skeleton i:last-child{width:70%}
+.contacts-spinning{animation:contactsSpin 1s linear infinite}
+@keyframes contactsSpin{to{transform:rotate(360deg)}}
+@keyframes contactsShimmer{to{transform:translateX(100%)}}
+html[data-theme='light'] .contacts-add-panel>label,html[data-theme='light'] .contact-card-copy h2{color:#153c56}
+html[data-theme='light'] .contacts-field-help,html[data-theme='light'] .contacts-list-status,html[data-theme='light'] .contact-card-identity,html[data-theme='light'] .contact-card-saved{color:#456580}
+html[data-theme='light'] .contact-card{background:linear-gradient(110deg,#f8fcff,#eef8ff);border-color:#a6c8db}
+html[data-theme='light'] .contacts-inline-error{color:#a12c40}
+html[data-theme='light'] .contacts-error{background:#fff7f3;border-color:#e7c0ac}
+html[data-theme='light'] .contacts-error strong{color:#63352d}
+html[data-theme='light'] .contacts-error p{color:#76564e}
+html[data-theme='light'] .contact-message-button{color:#00778e}
+html[data-theme='light'] .contacts-skeleton>span,html[data-theme='light'] .contacts-skeleton i{background:#d9eaf4}
+@media(max-width:640px){.contacts-add-panel{padding:14px;margin:15px 0 16px}.contacts-add-fields{gap:9px}.contacts-add-fields>.messaging-neon-button{padding:0 13px;font-size:12px}.contacts-toolbar{gap:9px}.contacts-sort{flex-basis:148px}.contacts-sort select{font-size:11px;padding-left:10px}.contact-card{height:88px;padding:12px;gap:11px}.contact-card-actions{gap:2px}.contact-card-actions .messaging-icon-button{width:31px}.contact-avatar{width:43px;height:43px}.contact-card-copy h2{font-size:13px}.contact-card-identity{font-size:10px}.contact-card-wave{inset-inline-start:10%;width:90%}}
+@media(max-width:420px){.contacts-toolbar{flex-direction:column}.contacts-sort{flex-basis:auto;width:100%}.contacts-sort select{height:38px;min-height:38px}.contacts-add-fields{flex-wrap:wrap}.contacts-add-fields>input{flex-basis:100%}.contacts-add-fields>.messaging-neon-button{min-height:38px;width:100%}.contact-card{padding:10px;gap:9px}.contact-avatar{width:38px;height:38px;font-size:14px}.contact-card-actions .messaging-icon-button{width:29px}.contact-card-actions{gap:0}.contacts-error{align-items:stretch;flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.contact-card{transition:none}.contacts-skeleton::after,.contacts-spinning{animation:none}}

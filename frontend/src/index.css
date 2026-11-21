@@ -1,0 +1,341 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --slate-50: 248 250 252;
+    --slate-100: 241 245 249;
+    --slate-200: 226 232 240;
+    --slate-300: 203 213 225;
+    --slate-400: 148 163 184;
+    --slate-500: 100 116 139;
+    --slate-600: 71 85 105;
+    --slate-700: 51 65 85;
+    --slate-800: 30 41 59;
+    --slate-900: 15 23 42;
+    --slate-950: 2 6 23;
+  }
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --slate-50: 10 30 47;
+    --slate-100: 17 40 61;
+    --slate-200: 27 50 74;
+    --slate-300: 47 68 94;
+    --slate-400: 65 86 113;
+    --slate-500: 85 105 129;
+    --slate-600: 140 159 182;
+    --slate-700: 190 206 224;
+    --slate-800: 224 233 243;
+    --slate-900: 255 255 255;
+    --slate-950: 242 247 252;
+    --foreground-teal: 0 113 132;
+    --foreground-cyan: 0 113 132;
+    --foreground-sky: 21 99 148;
+    --foreground-blue: 21 99 148;
+    --foreground-emerald: 8 121 83;
+    --foreground-green: 8 121 83;
+    --foreground-amber: 141 90 0;
+    --foreground-yellow: 141 90 0;
+    --foreground-orange: 158 70 0;
+    --foreground-rose: 176 42 66;
+    --foreground-red: 176 42 66;
+    --foreground-indigo: 83 62 168;
+    --foreground-violet: 105 53 171;
+    --foreground-purple: 105 53 171;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(51 65 85) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgb(51 65 85);
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(71 85 105);
+  }
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  :where(button, a, input, textarea, select, [role='button'], [tabindex]):focus-visible {
+    outline: 2px solid rgb(45 212 191);
+    outline-offset: 3px;
+  }
+}
+
+/* Theme the existing custom security surfaces without changing their geometry. */
+html[data-theme='light'] .securechat-sidebar {
+  background: linear-gradient(125deg, #f8fcff, #eaf3fc);
+  border-color: #bdd3e8;
+}
+html[data-theme='light'] .securechat-sidebar .sidebar-brand p { color: #476889; }
+html[data-theme='light'] .securechat-sidebar .sidebar-brand-mark svg { color: #007b89; }
+html[data-theme='light'] .securechat-sidebar nav > a[aria-current='page'] { color: #006b7d; }
+html[data-theme='light'] .analysis-dashboard {
+  background: radial-gradient(ellipse at 4% 0, #dbf4fc, transparent 60%), linear-gradient(138deg, #fff, #edf7fc);
+}
+html[data-theme='light'] .analysis-dashboard .text-white { color: #172f48; }
+html[data-theme='light'] .security-center-page {
+  --sc-cyan: #007d98;
+  --sc-muted: #426487;
+  color: #172f48;
+  background: radial-gradient(ellipse at 55% 0, #d6effc, transparent 55%), linear-gradient(135deg, #f8fbff, #eef5fc);
+}
+html[data-theme='light'] .sc-panel,
+html[data-theme='light'] .sc-stat,
+html[data-theme='light'] .sc-activity-row,
+html[data-theme='light'] .sc-model-status,
+html[data-theme='light'] .sc-policy-note {
+  color: #172f48;
+  border-color: #bad4e7;
+  background: linear-gradient(125deg, #fff, #eaf5fc);
+}
+html[data-theme='light'] .sc-heading h1 span,
+html[data-theme='light'] :is(.sc-title-shield, .sc-heading-label > svg, .sc-ring strong, .sc-current-stage, .sc-text-link, .sc-report-link) { color: #007b91; }
+html[data-theme='light'] :is(.sc-heading p, .sc-stat-copy > p, .sc-activity-copy p, .sc-activity-row > time, .sc-activity-actions > p, .sc-file-icon, .sc-engine-row dt, .sc-preference, .sc-save-status, .sc-expandable > button, .sc-expand-content, .sc-policy-note, .sc-empty, .sc-empty > span, .sc-job-select, .sc-stage, .sc-stage-detail, .sc-progress-caption, .sc-ring > div > span) { color: #466687; }
+html[data-theme='light'] :is(.sc-button, .sc-engine-tag, .sc-technical-stages strong, .sc-preference-icon svg) { color: #006c91; }
+html[data-theme='light'] .sc-job-select select { color: #172f48; background: #fff; }
+html[data-theme='light'] .tone-red { --tone: #c82c46; --tone-rgb: 200, 44, 70; }
+html[data-theme='light'] .tone-amber { --tone: #8b6000; --tone-rgb: 139, 96, 0; }
+html[data-theme='light'] .tone-orange { --tone: #a95204; --tone-rgb: 169, 82, 4; }
+html[data-theme='light'] .tone-cyan { --tone: #00788f; --tone-rgb: 0, 120, 143; }
+html[data-theme='light'] .tone-green { --tone: #007c59; --tone-rgb: 0, 124, 89; }
+html[data-theme='light'] .tone-muted { --tone: #526b89; --tone-rgb: 82, 107, 137; }
+html[data-theme='light'] :is(.sc-connection, .sc-live, .sc-health-value.is-online, .sc-safe-outcome) { color: #007858; }
+html[data-theme='light'] :is(.sc-connection.is-offline, .sc-live.is-stale, .sc-threat-outcome) { color: #8f5700; }
+html[data-theme='light'] :is(.sc-stage.status-completed .sc-stage-status, .sc-stage.status-completed .sc-stage-symbol) { color: #007858; border-color: #007858; }
+html[data-theme='light'] :is(.sc-stage.status-running .sc-stage-status, .sc-stage.status-waiting .sc-stage-status, .sc-stage.status-running .sc-stage-symbol) { color: #007d98; border-color: #007d98; }
+html[data-theme='light'] .sc-error { background: #fff5db; color: #7d4b00; }
+html[data-theme='light'] :is(.sc-settings-error, .sc-text-red) { color: #b32a43; }
+
+html[data-theme='light'] .analysis-result-card {
+  --arc-accent: #00768d;
+  color: #172f48;
+  background: radial-gradient(ellipse at 88% 0, #dbf4fc, transparent 60%), linear-gradient(138deg, #fff, #eef7fc);
+  box-shadow: inset 0 1px #fff, 0 12px 34px #2f608315, 0 0 24px rgb(var(--arc-rgb) / 8%);
+}
+html[data-theme='light'] .analysis-result-card[data-tone='safe'] { --arc-accent: #007857; }
+html[data-theme='light'] .analysis-result-card[data-tone='threat'] { --arc-accent: #bd2944; }
+html[data-theme='light'] .analysis-result-card:is([data-tone='uncertain'], [data-tone='partial'], [data-tone='suspicious'], [data-tone='failed'], [data-tone='unsupported']) { --arc-accent: #8c6000; }
+html[data-theme='light'] .analysis-result-card .analysis-result-metric-processing { --arc-accent: #007a9d; }
+html[data-theme='light'] .analysis-result-card .analysis-result-metric-action { --arc-accent: #bd2944; }
+html[data-theme='light'] :is(.analysis-result-outcome, .analysis-result-confidence, .analysis-result-metric, .analysis-result-evidence, .analysis-result-evidence-item, .analysis-result-technical) {
+  background: linear-gradient(125deg, #fff, #edf7fc);
+}
+html[data-theme='light'] :is(.analysis-result-emblem, .analysis-result-outcome-icon, .analysis-confidence-ring) { background: radial-gradient(circle, #e2f5fc, #f9fdff 72%); color: #007b98; }
+html[data-theme='light'] :is(.analysis-result-brand h2, .analysis-result-confidence-copy strong, .analysis-confidence-value, .analysis-result-evidence-toggle, .analysis-result-evidence-item-copy strong, .analysis-result-technical-heading h3, .analysis-result-technical-list strong) { color: #172f48; }
+html[data-theme='light'] :is(.analysis-result-brand > span, .analysis-result-outcome-copy p, .analysis-result-confidence-copy > span, .analysis-result-metric-copy > span, .analysis-result-chevron, .analysis-result-evidence-note, .analysis-result-evidence-item-copy > span, .analysis-result-empty-evidence, .analysis-result-technical-button) { color: #466687; }
+html[data-theme='light'] :is(.analysis-result-evidence-count, .analysis-result-evidence-item-icon, .analysis-result-report-button, .analysis-result-report-button:hover:not(:disabled)) { color: #006a83; background: #dff3fb; }
+html[data-theme='light'] .analysis-result-notice { color: #805300; background: #fff5da; }
+html[data-theme='light'] .analysis-result-notice.is-clear { color: #006c4e; background: #e5f8ee; }
+html[data-theme='light'] .analysis-result-notice.is-info { color: #006b82; background: #e3f6fc; }
+html[data-theme='light'] :is(.analysis-result-technical-content, .analysis-result-technical-content pre, .analysis-result-technical-list > span, .analysis-result-technical-heading button, .analysis-result-detail-content) { color: #466687; }
+html[data-theme='light'] :is(.analysis-result-technical-list > div, .analysis-result-detail-content pre) { background: #edf7fc; }
+html[data-theme='light'] :is(.analysis-result-technical-section h4, .analysis-result-stage-list li > span) { color: #007184; }
+html[data-theme='light'] .analysis-result-technical-button:hover:not(:disabled) { color: #172f48; }
+
+
+@layer components {
+  .analysis-dashboard {
+    background:
+      radial-gradient(ellipse at 4% 0%, rgb(8 145 178 / 17%), transparent 47%),
+      radial-gradient(ellipse at 100% 100%, rgb(37 99 235 / 12%), transparent 48%),
+      linear-gradient(138deg, #07111f 0%, #081523 52%, #050b15 100%);
+  }
+  .analysis-dashboard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      repeating-radial-gradient(
+        ellipse at 72% 145%,
+        transparent 0 28px,
+        rgb(34 211 238 / 5%) 29px 30px,
+        transparent 31px 49px
+      );
+    opacity: 0.5;
+    mask-image: linear-gradient(to top, #000 0%, transparent 75%);
+    pointer-events: none;
+  }
+  .analysis-stage-card-current {
+    box-shadow:
+      inset 0 0 20px rgb(34 211 238 / 4%),
+      0 0 22px rgb(34 211 238 / 10%);
+  }
+  .analysis-stage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.5rem;
+  }
+  .security-center-card {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      background-color 180ms ease;
+  }
+  .security-center-card:hover {
+    transform: translateY(-2px);
+    border-color: rgb(45 212 191 / 22%);
+    box-shadow: 0 8px 24px rgb(8 145 178 / 8%);
+  }
+  .security-center-enter {
+    animation: securityCenterEnter 320ms ease-out both;
+  }
+  .security-center-stat-value {
+    transform-origin: center bottom;
+    animation: securityMetricReveal 280ms ease-out both;
+  }
+  .security-center-activity-row {
+    animation: securityActivityReveal 220ms ease-out both;
+  }
+  .security-center-status-dot-online {
+    animation: securityStatusPulse 2.8s ease-in-out infinite;
+    box-shadow: 0 0 8px rgb(52 211 153 / 35%);
+  }
+  .analysis-stage-completed {
+    animation: analysisStageComplete 280ms ease-out both;
+  }
+  .analysis-stage-warning,
+  .analysis-stage-failed {
+    animation: analysisStageAttention 240ms ease-out both;
+  }
+}
+
+@layer utilities {
+  .animate-fadeIn {
+    animation: fadeIn 0.2s ease-out;
+  }
+  .animate-slideUp {
+    animation: slideUp 0.25s ease-out;
+  }
+  .animate-slideInRight {
+    animation: slideInRight 0.3s ease-out;
+  }
+  .animate-slideInLeft {
+    animation: slideInLeft 0.3s ease-out;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 2s ease-in-out infinite;
+  }
+  .animate-progress {
+    transition: width 0.5s ease-out;
+  }
+  .animate-progress-indeterminate {
+    animation: progressIndeterminate 1.4s ease-in-out infinite;
+  }
+  .analysis-progress-fill-active::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -24%;
+    width: 24%;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(103 232 249 / 54%),
+      transparent
+    );
+    pointer-events: none;
+    animation: analysisProgressShimmer 2.2s ease-in-out infinite;
+  }
+  .analysis-progress-activity {
+    animation: analysisProgressActivity 1.65s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes progressIndeterminate {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(310%); }
+}
+@keyframes analysisProgressShimmer {
+  0% { opacity: 0; transform: translateX(0); }
+  18%, 82% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateX(520%); }
+}
+@keyframes analysisProgressActivity {
+  0% { opacity: 0.18; transform: translateX(-120%); }
+  45%, 60% { opacity: 0.8; }
+  100% { opacity: 0.18; transform: translateX(660%); }
+}
+@keyframes securityCenterEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes securityMetricReveal {
+  from { opacity: 0.45; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes securityActivityReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes securityStatusPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes analysisStageComplete {
+  from { opacity: 0.65; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes analysisStageAttention {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .analysis-progress-fill-active::after {
+    animation: none;
+    inset-inline-start: 38%;
+    opacity: 0.25;
+  }
+  .analysis-progress-activity {
+    animation: none;
+    transform: translateX(225%);
+    opacity: 0.35;
+  }
+  .security-center-card:hover {
+    transform: none;
+  }
+  .security-center-status-dot-online {
+    animation: none;
+  }
+}
